@@ -84,6 +84,8 @@
     shoe:        '<path d="M3 16.5h18v2.5H3z"/><path d="M3 16.5V9l5 1 3.5-3.5 2.5 3c2 1 5.5 2 8 4.5v2.5"/>',
     beauty:      '<path d="M8.5 9.5h7l1 11h-9z"/><path d="M10 9.5V5a2 2 0 0 1 4 0v4.5"/><path d="M9.5 14h5"/>',
     payment:     '<rect x="2.8" y="6" width="18.4" height="12.5" rx="2.2"/><path d="M2.8 10.5h18.4"/><path d="M6.5 15h3"/>',
+    cash:        '<rect x="2.5" y="6.5" width="19" height="11" rx="2.2"/><circle cx="12" cy="12" r="2.7"/><path d="M6.2 9.9v4.2"/><path d="M17.8 9.9v4.2"/>',
+    booking_easy:'<rect x="3.5" y="5.5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17"/><path d="M8 3.5v3.5"/><path d="M16 3.5v3.5"/><path d="M8.6 14.7l2.2 2.2 4.6-4.9"/>',
     receipt:     '<path d="M5.5 3.5h13v17l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5-1 .5z"/><path d="M8.5 8h7"/><path d="M8.5 12h7"/>',
     share:       '<circle cx="6" cy="12.5" r="2.4"/><circle cx="17.5" cy="6.5" r="2.4"/><circle cx="17.5" cy="18.5" r="2.4"/><path d="M8.4 11.5l6.7-3.8"/><path d="M8.4 13.5l6.7 3.8"/>',
     bell:        '<path d="M18 8.5a6 6 0 1 0-12 0c0 5.5-2.5 7-2.5 7h17s-2.5-1.5-2.5-7z"/><path d="M10 19.5a2.2 2.2 0 0 0 4 0"/>',

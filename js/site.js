@@ -206,3 +206,62 @@ document.querySelectorAll('.top-register-visitor').forEach((link) => {
   window.addEventListener('products-ready', go);
   setTimeout(go, 2600);   // شبكة أمان لو القسم فاضي والأحداث اتأخرت
 })();
+
+
+// ------------------------------------------------
+// عدد المنتجات الحقيقي على كروت «تسوّق حسب القسم».
+// بيقرأ من ProductStore بعد ما يجهّز، فالرقم دايمًا مطابق للكتالوج المعتمد
+// (مش رقم ثابت محفور في صورة زي بلوكات المزايا القديمة).
+// ------------------------------------------------
+(function () {
+  const grid = document.querySelector('.cat-tiles-grid');
+  if (!grid) return;
+  const tiles = Array.from(grid.querySelectorAll('.cat-tile[data-section]'));
+  if (!tiles.length) return;
+
+  tiles.forEach(t => {
+    if (!t.querySelector('.ct-count')) {
+      const s = document.createElement('span');
+      s.className = 'ct-count';
+      t.appendChild(s);
+    }
+  });
+
+  const isEn = () => window.DoddzI18n && typeof DoddzI18n.getLang === 'function' && DoddzI18n.getLang() === 'en';
+
+  const countAr = (n) => {
+    if (n === 1) return 'منتج واحد';
+    if (n === 2) return 'منتجان';
+    if (n >= 3 && n <= 10) return n + ' منتجات';
+    return n + ' منتج';
+  };
+
+  function fill() {
+    if (typeof ProductStore === 'undefined' || !ProductStore.getAll) return;
+    let all = [];
+    try { all = ProductStore.getAll() || []; } catch (_) { return; }
+    if (!all.length) return;
+
+    tiles.forEach(t => {
+      const sec = t.dataset.section;
+      let n;
+      if (sec === 'bestsellers') n = all.filter(p => p.isBestSeller).length;
+      else if (sec === 'new') n = all.filter(p => p.isNew).length;
+      else n = all.filter(p => p.section === sec).length;
+
+      const el = t.querySelector('.ct-count');
+      if (!el) return;
+      if (n > 0) {
+        el.textContent = isEn() ? (n === 1 ? '1 product' : n + ' products') : countAr(n);
+        el.classList.remove('is-empty');
+      } else {
+        el.textContent = isEn() ? 'Coming soon' : 'قريباً';
+        el.classList.add('is-empty');
+      }
+    });
+  }
+
+  if (typeof ProductStore !== 'undefined' && ProductStore.whenReady) ProductStore.whenReady().then(fill);
+  window.addEventListener('products-ready', fill);
+  setTimeout(fill, 2500);
+})();

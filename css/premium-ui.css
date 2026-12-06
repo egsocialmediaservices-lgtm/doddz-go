@@ -454,3 +454,401 @@ body[data-page="home"] .big-banner { border-radius: 22px !important; }
 
 /* ---------- الإنجليزية: وزن أخف وشوية مسافات ---------- */
 body[data-page="home"].lang-en .cat-tile .ct-name { font-size: 12.4px; }
+
+/* ================================================================
+   4) هُويَّة «السُّوق متعدد الخدمات» (2026-11-22)
+   ----------------------------------------------------------------
+   أربع رحلات مختلفة + المزايا الخمس + كروت الأقسام بالرسوم.
+   مفيش هنا أي منطق: الأعمدة بتستخدم data-section الموجود أصلًا في
+   js/site.js، وكل نص هنا مبنی على سياسة معلنة في policies.html.
+   ================================================================ */
+
+/* ---------- 4.1) الأعمدة الأربعة: اكتشاف السوق ---------- */
+body[data-page="home"] .pillars {
+  padding: clamp(16px, 1.8vw, 24px);
+  border: 1px solid var(--dt-line);
+  border-radius: 26px;
+  background:
+    radial-gradient(120% 150% at 100% 0%, rgba(103, 226, 240, .13), transparent 58%),
+    linear-gradient(180deg, #fff, var(--dt-50));
+  box-shadow: var(--dt-sh2);
+}
+body[data-page="home"] .pillars-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  margin-bottom: clamp(14px, 1.6vw, 20px);
+}
+body[data-page="home"] .pillars-title {
+  margin: 0;
+  font-size: clamp(20px, 2.5vw, 29px);
+  font-weight: 900;
+  letter-spacing: -.5px;
+  color: var(--dt-900);
+}
+body[data-page="home"] .pillars-sub {
+  margin: 0;
+  max-width: 760px;
+  font-size: clamp(13px, 1.15vw, 15px);
+  font-weight: 600;
+  line-height: 1.7;
+  color: var(--dt-muted);
+}
+body[data-page="home"] .pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--pu-gap);
+}
+body[data-page="home"] .pillar {
+  --pc: var(--dt-600);
+  --pc-soft: var(--dt-100);
+  appearance: none;
+  font-family: inherit;
+  cursor: pointer;
+  text-align: start;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  padding: 18px 16px 16px;
+  border: 1px solid var(--dt-line);
+  border-radius: var(--pu-r-card);
+  background: #fff;
+  box-shadow: var(--dt-sh1);
+  transition: transform var(--pu-t), box-shadow var(--pu-t), border-color var(--pu-t);
+}
+/* شريط رفيع فوق كل عمود — هوية لونيه مختلفة لرحلة مختلفة */
+body[data-page="home"] .pillar::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: linear-gradient(90deg, var(--pc), transparent);
+}
+body[data-page="home"] .pillar { position: relative; overflow: hidden; }
+body[data-page="home"] .pillar-shop      { --pc: #0891B2; --pc-soft: #E2F4F9; }
+body[data-page="home"] .pillar-book      { --pc: #0E7490; --pc-soft: #DFF2F7; }
+body[data-page="home"] .pillar-handmade  { --pc: #C8891B; --pc-soft: #FAF0DC; }
+body[data-page="home"] .pillar-merchant  { --pc: #155E75; --pc-soft: #E4EEF3; }
+
+body[data-page="home"] .pillar-art {
+  width: 56px; height: 56px;
+  display: grid; place-items: center;
+  border-radius: 18px;
+  color: var(--pc);
+  background: linear-gradient(150deg, var(--pc-soft), #fff);
+  border: 1px solid color-mix(in srgb, var(--pc) 22%, #ffffff);
+  transition: transform var(--pu-t), box-shadow var(--pu-t);
+}
+body[data-page="home"] .pillar-kicker {
+  font-size: 11.2px;
+  font-weight: 800;
+  letter-spacing: .2px;
+  color: var(--pc);
+}
+body[data-page="home"] .pillar-title {
+  font-size: 16.5px;
+  font-weight: 900;
+  letter-spacing: -.3px;
+  color: var(--dt-ink);
+}
+body[data-page="home"] .pillar-desc {
+  font-size: 12.8px;
+  font-weight: 600;
+  line-height: 1.65;
+  color: var(--dt-muted);
+}
+body[data-page="home"] .pillar-cta {
+  margin-top: 2px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.8px;
+  font-weight: 800;
+  color: var(--pc);
+}
+body[data-page="home"] .pillar-cta svg { transition: transform var(--pu-t); }
+
+@media (hover: hover) {
+  body[data-page="home"] .pillar:hover {
+    transform: translateY(-4px);
+    border-color: color-mix(in srgb, var(--pc) 42%, #ffffff);
+    box-shadow: var(--dt-sh3);
+  }
+  body[data-page="home"] .pillar:hover .pillar-art { transform: scale(1.05); }
+  body[data-page="home"] .pillar:hover .pillar-cta svg { transform: translateX(-3px); }
+}
+body[data-page="home"] .pillar:active { transform: translateY(-1px) scale(.995); }
+body[data-page="home"] .pillar:focus-visible {
+  outline: 2px solid var(--pc);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--pc) 22%, transparent);
+}
+html[dir="ltr"] body[data-page="home"] .pillar:hover .pillar-cta svg { transform: translateX(3px); }
+
+/* ---------- 4.2) المزايا الخمس (بدل شريط الثقة القديم) ---------- */
+body[data-page="home"] .ms-benefits-head,
+body[data-page="home"] .ms-benefits-title {
+  margin: 0 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: clamp(18px, 1.9vw, 22px);
+  font-weight: 900;
+  letter-spacing: -.4px;
+  color: var(--dt-ink);
+}
+body[data-page="home"] .ms-benefits-title::before {
+  content: "";
+  width: 4px; height: 20px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, var(--dt-300), var(--dt-600));
+}
+body[data-page="home"] .ms-benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--pu-gap);
+}
+body[data-page="home"] .ms-benefit {
+  --pc: var(--dt-600);
+  --pc-soft: var(--dt-100);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 11px;
+  padding: 16px 13px 15px;
+  border: 1px solid var(--dt-line);
+  border-radius: var(--pu-r-card);
+  background: linear-gradient(180deg, #ffffff 0%, #F5FBFD 100%);
+  box-shadow: var(--dt-sh1);
+}
+body[data-page="home"] .ms-benefit-cod       { --pc: #0E7490; --pc-soft: #DFF2F7; }
+body[data-page="home"] .ms-benefit-delivery  { --pc: #0891B2; --pc-soft: #E2F4F9; }
+body[data-page="home"] .ms-benefit-easy      { --pc: #22B8CF; --pc-soft: #E4F6FA; }
+body[data-page="home"] .ms-benefit-returns   { --pc: #155E75; --pc-soft: #E4EEF3; }
+body[data-page="home"] .ms-benefit-trust     { --pc: #C8891B; --pc-soft: #FAF0DC; }
+
+/* الرسمة جوه مربّع أزرق فاتح زي كروت الصورة المرجعية — والكرافت بيتعرض كامل (contain) مش متقص */
+body[data-page="home"] .ms-benefit-art {
+  width: 108px; height: 108px;
+  display: grid; place-items: center;
+  border-radius: 22px;
+  overflow: hidden;
+  padding: 7px;
+  background: linear-gradient(165deg, #E3F2FB 0%, #F4FBFE 100%);
+  border: 1px solid color-mix(in srgb, var(--pc) 18%, #ffffff);
+}
+body[data-page="home"] .ms-benefit-icon { color: var(--pc); }
+body[data-page="home"] .ms-benefit-art-img { padding: 0; }
+body[data-page="home"] .ms-benefit-art-img img {
+  width: 100%; height: 100%;
+  object-fit: contain;
+  display: block;
+}
+body[data-page="home"] .ms-benefit-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+body[data-page="home"] .ms-benefit-title {
+  font-size: 14.6px;
+  font-weight: 900;
+  letter-spacing: -.2px;
+  line-height: 1.35;
+  color: var(--dt-ink);
+}
+body[data-page="home"] .ms-benefit-sub {
+  font-size: 12.2px;
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--dt-muted);
+}
+body[data-page="home"] .ms-benefits-policy {
+  margin-top: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.6px;
+  font-weight: 800;
+  color: var(--dt-600);
+  text-decoration: none;
+}
+body[data-page="home"] .ms-benefits-policy:hover { text-decoration: underline; }
+
+/* ---------- 4.3) كروت الأقسام: نفس لغة كروت المزايا (مربّع رسمة + اسم + عدد حيّ) ---------- */
+body[data-page="home"] .cat-tile {
+  min-height: 0;
+  padding: 12px 10px 13px;
+  background: linear-gradient(180deg, #ffffff 0%, #F5FBFD 100%);
+}
+body[data-page="home"] .cat-tile .ct-art {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  max-height: 132px;
+  display: grid; place-items: center;
+  overflow: hidden;
+  padding: 6px;
+  border-radius: 18px;
+  background: linear-gradient(165deg, #E3F2FB 0%, #F4FBFE 100%);
+  border: 1px solid var(--dt-line-soft);
+}
+body[data-page="home"] .cat-tile .ct-art img {
+  width: 100%; height: 100%;
+  object-fit: contain;
+  display: block;
+  transition: transform var(--pu-t);
+}
+@media (hover: hover) {
+  body[data-page="home"] .cat-tile:hover .ct-art img { transform: scale(1.06); }
+}
+body[data-page="home"] .cat-tile.is-active .ct-art {
+  border-color: var(--dt-600);
+  box-shadow: 0 0 0 2px rgba(14, 116, 144, .16);
+}
+/* الاسم يلف على سطرين بدل ما ينقطع بالـ ellipsis على الشاشات الضيقة */
+body[data-page="home"] .cat-tile .ct-name {
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  line-height: 1.3;
+  max-height: 2.6em;
+}
+/* عدد المنتجات الحيّ (بيتحقن من js/site.js من الكتالوج المعتمد) */
+body[data-page="home"] .cat-tile .ct-count {
+  display: block;
+  margin-top: 1px;
+  font-size: 11.4px;
+  font-weight: 800;
+  letter-spacing: -.1px;
+  color: var(--dt-600);
+}
+body[data-page="home"] .cat-tile .ct-count.is-empty { color: var(--dt-muted); font-weight: 700; }
+
+/* ---------- 4.4) رحلات الأقسام: شريط فوق اسم الرحلة ---------- */
+body[data-page="home"] .journey-kicker {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 11.2px;
+  font-weight: 800;
+  letter-spacing: .2px;
+  color: var(--act, var(--dt-600));
+}
+body[data-page="home"] .barber-hero .journey-kicker { margin-bottom: 8px; }
+/* لمعة خفيفة على حافة البلاطة بلون الرحلة — تفرّق الحجز عن الهاند ميد عن التجار */
+body[data-page="home"] .section-row.journey {
+  background: linear-gradient(180deg, #fff, color-mix(in srgb, var(--act) 4%, #ffffff));
+}
+
+/* ---------- 4.5) المقاسات ---------- */
+@media (max-width: 1279px) {
+  body[data-page="home"] .pillars-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body[data-page="home"] .ms-benefits-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 1023px) {
+  body[data-page="home"] .pillar { padding: 16px 14px 14px; }
+  body[data-page="home"] .pillar-art { width: 50px; height: 50px; border-radius: 16px; }
+  body[data-page="home"] .cat-tile .ct-art { max-height: 112px; padding: 6px; border-radius: 16px; }
+}
+@media (max-width: 767px) {
+  body[data-page="home"] .pillars { padding: 14px 12px; border-radius: 20px; }
+  body[data-page="home"] .pillars-title { font-size: 19px; }
+  body[data-page="home"] .pillars-sub { font-size: 12.6px; }
+  body[data-page="home"] .pillar-title { font-size: 15px; }
+  body[data-page="home"] .pillar-desc { font-size: 12.2px; }
+  body[data-page="home"] .ms-benefits-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body[data-page="home"] .ms-benefit { padding: 14px 11px 13px; gap: 9px; }
+  body[data-page="home"] .ms-benefit-art { width: 92px; height: 92px; padding: 8px; border-radius: 19px; }
+  body[data-page="home"] .ms-benefit-title { font-size: 14px; }
+  body[data-page="home"] .ms-benefit-sub { font-size: 11.8px; line-height: 1.55; }
+}
+/* عمود واحد + رصّ الأيقونة جنب اسم الرحلة (الشاشات الضيقة) */
+@media (max-width: 619px) {
+  body[data-page="home"] .pillars-grid { grid-template-columns: 1fr; gap: 12px; }
+  body[data-page="home"] .pillar {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px 12px;
+    padding: 14px 14px 13px;
+  }
+  body[data-page="home"] .pillar-art { width: 46px; height: 46px; border-radius: 14px; flex: 0 0 auto; order: 0; }
+  body[data-page="home"] .pillar-kicker { order: 1; flex: 1 1 auto; }
+  body[data-page="home"] .pillar-title { order: 2; flex-basis: 100%; font-size: 15.5px; }
+  body[data-page="home"] .pillar-desc { order: 3; flex-basis: 100%; }
+  body[data-page="home"] .pillar-cta { order: 4; }
+}
+@media (max-width: 479px) {
+  body[data-page="home"] .cat-tile .ct-art { max-height: 96px; padding: 5px; border-radius: 15px; }
+  body[data-page="home"] .cat-tile .ct-name { font-size: 12.4px; }
+  /* نفس شكل الصورة المرجعية على الموبايل: عمودين، رسمة فوق ونص تحت */
+  body[data-page="home"] .ms-benefits-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body[data-page="home"] .ms-benefit { padding: 12px 9px 12px; gap: 8px; }
+  body[data-page="home"] .ms-benefit-art { width: 78px; height: 78px; padding: 7px; border-radius: 17px; }
+  body[data-page="home"] .ms-benefit-title { font-size: 13.2px; }
+  body[data-page="home"] .ms-benefit-sub { font-size: 11.2px; line-height: 1.5; }
+  /* الكارت الخامس يفضل وحيد في صف نص-فاض → ياخد العرض كله ويرصّ أفقيًا */
+  body[data-page="home"] .ms-benefit:last-child {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    text-align: start;
+    align-items: center;
+    gap: 12px;
+  }
+  body[data-page="home"] .ms-benefit:last-child .ms-benefit-art { width: 62px; height: 62px; flex: 0 0 auto; }
+  body[data-page="home"] .ms-benefit:last-child .ms-benefit-text { flex: 1 1 auto; }
+}
+
+/* ---------- 4.6) تقليل الحركة ---------- */
+@media (prefers-reduced-motion: reduce) {
+  body[data-page="home"] .pillar,
+  body[data-page="home"] .pillar-art,
+  body[data-page="home"] .pillar-cta svg,
+  body[data-page="home"] .cat-tile .ct-art img { transition: none !important; }
+  body[data-page="home"] .pillar:hover { transform: none !important; }
+  body[data-page="home"] .pillar:hover .pillar-art,
+  body[data-page="home"] .pillar:hover .ct-art img { transform: none !important; }
+}
+
+/* ---------- 4.7) الإنجليزية ---------- */
+body[data-page="home"].lang-en .cat-tile .ct-name { font-size: 12.4px; }
+body[data-page="home"].lang-en .pillar-title { font-size: 15.4px; letter-spacing: -.2px; }
+body[data-page="home"].lang-en .pillar-desc,
+body[data-page="home"].lang-en .ms-benefit-sub { line-height: 1.55; }
+
+/* ---------- 4.8) النافبار: الأعمدة الأربعة بعلامة لونيه ---------- */
+.nav-item.nav-act {
+  position: relative;
+  padding-inline-start: 27px !important;
+}
+.nav-item.nav-act::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 12px;
+  top: 50%;
+  width: 7px; height: 7px;
+  margin-top: -3.5px;
+  border-radius: 99px;
+  background: var(--act, #0E7490);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--act, #0E7490) 18%, transparent);
+}
+.nav-item.nav-act-qasaha { --act: #0E7490; }
+.nav-item.nav-act-lamaaha { --act: #0891B2; }
+.nav-item.nav-act-anamel { --act: #C8891B; }
+.nav-item.nav-act-kasabni { --act: #22B8CF; }
+.nav-item.nav-act.active { color: var(--act, #0E7490); border-bottom-color: var(--act, #0E7490); }
+
+/* ---------- 4.9) التشيك آوت: ملاحظة وسيلة الدفع الوحيدة ---------- */
+.checkout-pay-note {
+  margin-top: 8px;
+  font-size: 12.4px;
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--dt-muted, #66808F);
+}
